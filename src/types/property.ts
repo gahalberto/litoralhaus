@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { tourSchema } from "@/lib/tour";
 import { PropertyType, PropertyStatus, PropertyPurpose, Region } from "@prisma/client";
 
 // Campos numéricos chegam como string do input HTML.
@@ -78,6 +79,8 @@ export const propertyFormSchema = z.object({
 
   // Mídia (uma URL por linha)
   imagesRaw: z.string().optional(),
+  // Tour virtual 360° (null = sem tour)
+  tour:      tourSchema.nullable().optional(),
 });
 
 export type PropertyFormData = z.infer<typeof propertyFormSchema>;

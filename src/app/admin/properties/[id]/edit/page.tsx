@@ -7,6 +7,7 @@ import { getPropertyCategories } from "@/actions/property-categories";
 import { PropertyForm } from "@/components/admin/PropertyForm";
 import { PropertyLogPanel } from "@/components/admin/PropertyLogPanel";
 import { getSession } from "@/lib/session";
+import { parseTour } from "@/lib/tour";
 
 export const metadata: Metadata = { title: "Editar Imóvel" };
 
@@ -58,6 +59,7 @@ export default async function EditPropertyPage({
     iptu:         property.iptu?.toString() ?? "",
     description:  property.description ?? "",
     imagesRaw:    property.images.join("\n"),
+    tour:         parseTour(property.tour),
     highlightIds:  property.highlights.map((h) => h.highlightId),
     amenityIds:    property.amenities.map((a) => a.amenityId),
     proximityIds:  property.proximities.map((p) => p.proximityId),

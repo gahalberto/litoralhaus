@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
-import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Rotate3d, ZoomIn } from "lucide-react";
 
 function cloudinaryOpt(url: string, w = 1400) {
   if (!url.includes("res.cloudinary.com")) return url;
@@ -144,7 +144,7 @@ function Lightbox({
 
 // ─── Galeria hero (wide) ──────────────────────────────────────────────────────
 
-export function PropertyGalleryWide({ images, title }: { images: string[]; title: string }) {
+export function PropertyGalleryWide({ images, title, hasTour = false }: { images: string[]; title: string; hasTour?: boolean }) {
   const [active, setActive]       = useState(0);
   const [lightboxOpen, setLightbox] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -225,6 +225,18 @@ export function PropertyGalleryWide({ images, title }: { images: string[]; title
             {images.length > 1 ? `${active + 1} / ${images.length} fotos` : "Ver foto"}
           </button>
         </div>
+
+        {/* Atalho para o tour 360° */}
+        {hasTour && (
+          <a
+            href="#tour"
+            onClick={(e) => e.stopPropagation()}
+            className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1.5 font-inter text-xs font-semibold text-stone-950 shadow-lg transition hover:bg-amber-300"
+          >
+            <Rotate3d size={14} />
+            Tour 360°
+          </a>
+        )}
 
         {/* Dots */}
         {images.length > 1 && images.length <= 10 && (

@@ -38,6 +38,7 @@ export type PublicPropertyDetail = PublicProperty & {
   seoDescription:    string | null;
   acceptsFinancing:  boolean;
   exclusive:         boolean;
+  tour:              unknown; // JSON do banco — ler com parseTour()
   updatedAt:         Date;
 };
 
@@ -168,7 +169,7 @@ export async function getPublicPropertyBySlug(slug: string): Promise<PublicPrope
       bedrooms: true, bathrooms: true, suites: true, parkingSpots: true,
       areaTotal: true, areaUsable: true,
       priceAsk: true, priceRent: true, condoFee: true, iptu: true,
-      images: true, featured: true, isIsca: true,
+      images: true, tour: true, featured: true, isIsca: true,
       description: true,
       highlights:  { select: { highlight:  { select: { label: true } } } },
       amenities:   { select: { amenity:    { select: { label: true } } } },

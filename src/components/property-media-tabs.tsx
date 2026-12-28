@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { PropertyTour } from "@/components/tour/PropertyTour";
 import { cn } from "@/lib/utils";
+import type { TourScene } from "@/lib/tour";
 
 const TABS = ["Fotos", "Tour Virtual", "Vídeo", "Mapa"] as const;
 type Tab = typeof TABS[number];
@@ -9,7 +11,11 @@ type Tab = typeof TABS[number];
 interface Props {
   whatsappHref: string;
   pageUrl:      string;
+  tourScenes:   TourScene[];
 }
+
+// Endereço do imóvel + #tour abre a página direto no tour (bom para mandar no WhatsApp)
+const TOUR_HASH = "#tour";
 
 function WhatsAppIcon() {
   return (
@@ -19,9 +25,29 @@ function WhatsAppIcon() {
   );
 }
 
-export function PropertyMediaTabs({ whatsappHref, pageUrl }: Props) {
+export function PropertyMediaTabs({ whatsappHref, pageUrl, tourScenes }: Props) {
   const [active, setActive] = useState<Tab>("Fotos");
   const [copied, setCopied] = useState(false);
+  const hasTour = tourScenes.length > 0;
+  const tabs    = TABS.filter((tab) => tab !== "Tour Virtual" || hasTour);
+
+  useEffect(() => {
+    if (!hasTour) return;
+    const openFromHash = () => {
+      if (window.location.hash === TOUR_HASH) setActive("Tour Virtual");
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [hasTour]);
+
+  function selectTab(tab: Tab) {
+    setActive(tab);
+    // Limpa o #tour ao sair, para o botão da galeria funcionar de novo
+    if (tab !== "Tour Virtual" && window.location.hash === TOUR_HASH) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
+  }
 
   function copyLink() {
     navigator.clipboard.writeText(pageUrl).then(() => {
@@ -31,13 +57,14 @@ export function PropertyMediaTabs({ whatsappHref, pageUrl }: Props) {
   }
 
   return (
+    <div id="tour" className="scroll-mt-4">
     <div className="flex min-w-0 flex-col border-b border-border sm:flex-row sm:items-center sm:justify-between">
       {/* Abas — wrap em mobile para não vazar */}
       <div className="flex flex-wrap">
-        {TABS.map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab}
-            onClick={() => setActive(tab)}
+            onClick={() => selectTab(tab)}
             className={cn(
               "px-4 py-3 font-inter text-sm font-medium whitespace-nowrap transition-colors",
               active === tab
@@ -99,6 +126,9 @@ export function PropertyMediaTabs({ whatsappHref, pageUrl }: Props) {
           )}
         </button>
       </div>
+    </div>
+
+      {hasTour && active === "Tour Virtual" && <PropertyTour scenes={tourScenes} />}
     </div>
   );
 }

@@ -237,6 +237,8 @@ model Property {
 
   // Mídia (URLs diretas — uma por item)
   images String[]
+  // Tour virtual 360° — formato em src/lib/tour.ts
+  tour   Json?
 
   // Diferenciais (relações com catálogo)
   highlights   PropertyHighlight[]

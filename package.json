@@ -18,6 +18,8 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@google-analytics/data": "^6.1.0",
     "@hookform/resolvers": "^5.2.2",
+    "@photo-sphere-viewer/core": "5.15.1",
+    "@photo-sphere-viewer/markers-plugin": "5.15.1",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@tiptap/extension-color": "^3.27.1",

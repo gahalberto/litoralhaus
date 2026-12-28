@@ -282,3 +282,42 @@ html {
   font-weight: 600;
   color: #111827;
 }
+/* ── Tour virtual 360° ─────────────────────────────────────────────────────── */
+.tour-picking .psv-canvas-container { cursor: crosshair; }
+/* O tamanho do marcador é só o do círculo, para ele ficar centrado no ponto marcado;
+   o nome fica fora do fluxo. A biblioteca controla o display deste elemento. */
+.tour-passage {
+  height: 44px;
+  width: 44px;
+  cursor: pointer;
+  font-family: var(--font-inter), sans-serif;
+}
+.tour-passage-dot {
+  display: flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  background: rgb(245 158 11 / 0.9);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.45);
+  transition: background-color 150ms;
+}
+.tour-passage:hover .tour-passage-dot { background: rgb(217 119 6); }
+.tour-passage:focus-visible .tour-passage-dot { outline: 3px solid #fff; outline-offset: 2px; }
+.tour-passage-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.65);
+  padding: 3px 10px;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+}

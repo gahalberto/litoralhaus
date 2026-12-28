@@ -9,6 +9,7 @@ import { ViewTracker } from "@/components/ViewTracker";
 import { PropertyGalleryWide } from "@/components/property-gallery-wide";
 import { PropertyMediaTabs } from "@/components/property-media-tabs";
 import { PropertyPricingCard } from "@/components/property-pricing-card";
+import { parseTour } from "@/lib/tour";
 import { Footer } from "@/components/sections/Footer";
 
 const BASE = "https://litoralhaus.com.br";
@@ -72,6 +73,7 @@ export default async function PropertyPage({
   const { slug } = await params;
   const p = await getPublicPropertyBySlug(slug);
   if (!p) notFound();
+  const tourScenes = parseTour(p.tour)?.scenes ?? [];
 
   const canonicalUrl = `${BASE}/imoveis/${slug}`;
   const whatsappHref = `https://wa.me/5513955422935?text=${encodeURIComponent(
@@ -219,7 +221,7 @@ export default async function PropertyPage({
       </header>
 
       {/* ── Galeria hero ───────────────────────────────────────────────────── */}
-      <PropertyGalleryWide images={p.images} title={p.title} />
+      <PropertyGalleryWide images={p.images} title={p.title} hasTour={tourScenes.length > 0} />
 
       {/* ── Grid principal ─────────────────────────────────────────────────── */}
       <main className="bg-gray-50 pb-28 lg:pb-20">
@@ -231,7 +233,7 @@ export default async function PropertyPage({
 
               {/* Abas + compartilhar */}
               <div className="bg-white shadow-sm">
-                <PropertyMediaTabs whatsappHref={whatsappHref} pageUrl={canonicalUrl} />
+                <PropertyMediaTabs whatsappHref={whatsappHref} pageUrl={canonicalUrl} tourScenes={tourScenes} />
               </div>
 
               {/* Título + endereço */}

@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { slugify } from "@/lib/slugify";
 import { getCidadeIdByRegion, resolverOuCriarBairro } from "@/lib/bairro";
 import { propertyFormSchema, type PropertyActionResult } from "@/types/property";
-import { PropertyStatus, PropertyType, PropertyPurpose, Region } from "@prisma/client";
+import { Prisma, PropertyStatus, PropertyType, PropertyPurpose, Region } from "@prisma/client";
+import { pruneTour, type Tour } from "@/lib/tour";
 import { requireSession } from "@/lib/session";
 
 function calcNextReview(intervalDays: number): Date {
@@ -23,6 +24,12 @@ function toNum(v?: string): number | undefined {
   if (!v || v.trim() === "") return undefined;
   const n = Number(v);
   return isNaN(n) ? undefined : n;
+}
+
+// undefined = formulário não enviou o tour, então não altera o que está salvo
+function tourData(tour: Tour | null | undefined) {
+  if (tour === undefined) return undefined;
+  return tour && tour.scenes.length > 0 ? pruneTour(tour) : Prisma.DbNull;
 }
 
 async function resolveBairroLink(
@@ -115,6 +122,7 @@ export async function createProperty(
         iptu:         toNum(d.iptu),
         description:  d.description,
         images:       splitLines(d.imagesRaw),
+        tour:         tourData(d.tour),
         highlights: {
           create: (d.highlightIds ?? []).map((highlightId) => ({ highlightId })),
         },
@@ -352,6 +360,7 @@ export async function updateProperty(
           ownerName:    d.ownerName  || undefined,
           ownerPhone:   d.ownerPhone || undefined,
           images:       splitLines(d.imagesRaw),
+          tour:         tourData(d.tour),
           averbada:         d.averbada,
           escritura:        d.escritura,
           placaImobiliaria: d.placaImobiliaria,

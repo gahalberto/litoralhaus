@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/dialog";
 import { CatalogPicker }      from "@/components/admin/CatalogPicker";
 import { ImageUploader }      from "@/components/admin/ImageUploader";
+import { TourEditor }         from "@/components/admin/TourEditor";
 import { OwnerSearchInput }   from "@/components/admin/OwnerSearchInput";
 import { UserSearchInput }    from "@/components/admin/UserSearchInput";
 import { RichTextEditor }     from "@/components/admin/RichTextEditor";
@@ -1023,6 +1024,24 @@ export function PropertyForm({
           value={(watch("imagesRaw") ?? "").split("\n").filter(Boolean)}
           onChange={(urls) => setValue("imagesRaw", urls.join("\n"), { shouldValidate: false })}
         />
+      </Section>
+
+      <Separator />
+
+      {/* ── Tour virtual ── */}
+      <Section
+        title="Tour virtual 360°"
+        description="Envie uma foto 360° de cada cômodo e marque as passagens entre eles. O primeiro da lista abre o tour."
+      >
+        <TourEditor
+          value={watch("tour") ?? null}
+          onChange={(tour) => setValue("tour", tour, { shouldValidate: false, shouldDirty: true })}
+        />
+        {errors.tour && (
+          <p className="font-inter text-xs text-destructive">
+            Confira o tour: cada cômodo precisa ter um nome.
+          </p>
+        )}
       </Section>
 
       {/* ── Dialog: criar tipo de imóvel ── */}
